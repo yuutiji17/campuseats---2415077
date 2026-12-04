@@ -1,8 +1,9 @@
 // Small components for the loading and error states of fetched data.
-export function Loading() {
+// `message` is optional: without it, the text stays "Loading vendors…".
+export function Loading({ message = 'Loading vendors…' }) {
   return (
     <p className="muted" role="status">
-      Loading vendors…
+      {message}
     </p>
   )
 }
