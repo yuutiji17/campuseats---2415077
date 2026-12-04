@@ -29,7 +29,7 @@ Add a new section every week, before you tag. Did not use AI? Write "None" under
 
 
 ## Week 5
-- Tool(s): Claude Code
-- What I asked for: Checked my campuseats project against the Week 5 lab sheet, then helped me write B2–B6 (AuthProvider TODOs, authErrors, Login/Register pages, ProtectedRoute, routes, Header, and the Week 5 step of Feature 7: order notes).
-- What I kept, changed or rejected, and why: Kept the lab-sheet code. Also kept two extra changes it explained: useLocalStorage now reloads when its key changes, and the cart/orders keys end in the user's uid so each user only sees their own notes.
-- One thing the AI got wrong and how I fixed it: I tested everything with the "Test yourself" steps (register, login, Google, logout, wrong password, used email, /orders redirect, refresh, and notes for two users) and found no bugs. One thing I noticed: the guest "Log in to add notes" message can't really be seen, because guests are already sent to /login before they reach the cart page. I kept it because the feature table asks for it.
+- Tool(s): Chatgpt
+- What I asked for: To check my project against the Week 5 lab sheet and help me with B2–B6.
+- What I kept, changed or rejected, and why: Kept the code because it matches the lab sheet. I asked it to explain each file so I understand it, and I tested everything myself.
+- One thing the AI got wrong and how I fixed it: No bugs in my tests. But the guest "Log in to add notes" message never shows, because guests cannot open the cart page.
