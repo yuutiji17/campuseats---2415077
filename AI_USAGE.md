@@ -26,3 +26,10 @@ Add a new section every week, before you tag. Did not use AI? Write "None" under
 - What I asked for: Checked my week 3 code, then helped me do Part B (useVendors, cart context, useCart and the pages/routes).
 - What I kept, changed or rejected, and why: Kept most of it since it matched the lab sheet. Asked it to explain the changes so I understand how context and routing work. Tested with the "Test yourself" steps.
 - One thing the AI got wrong and how I fixed it: Orders page didn't show the item notes, so I added them myself for my feature (order notes).
+
+
+## Week 5
+- Tool(s): Claude Code
+- What I asked for: Checked my campuseats project against the Week 5 lab sheet, then helped me write B2–B6 (AuthProvider TODOs, authErrors, Login/Register pages, ProtectedRoute, routes, Header, and the Week 5 step of Feature 7: order notes).
+- What I kept, changed or rejected, and why: Kept the lab-sheet code. Also kept two extra changes it explained: useLocalStorage now reloads when its key changes, and the cart/orders keys end in the user's uid so each user only sees their own notes.
+- One thing the AI got wrong and how I fixed it: (fill in after testing)
