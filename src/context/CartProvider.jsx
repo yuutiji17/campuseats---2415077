@@ -1,10 +1,15 @@
 import { CartContext } from './cart-context.js'
 import { useLocalStorage } from '../hooks/useLocalStorage.js'
+import { useAuth } from '../hooks/useAuth.js'
 
 // Owns the cart and past orders, and shares them with every page.
+// Each user gets their own saved cart (with its notes) and orders, because
+// the storage key ends in their user id. Guests share one "guest" cart.
 function CartProvider({ children }) {
-  const [cart, setCart] = useLocalStorage('campuseats-cart', [])
-  const [orders, setOrders] = useLocalStorage('campuseats-orders', [])
+  const { user } = useAuth()
+  const owner = user ? user.uid : 'guest'
+  const [cart, setCart] = useLocalStorage(`campuseats-cart-${owner}`, [])
+  const [orders, setOrders] = useLocalStorage(`campuseats-orders-${owner}`, [])
 
   // Derived from the cart on every render; no separate state needed.
   const count = cart.reduce((sum, line) => sum + line.qty, 0)
