@@ -9,7 +9,9 @@ function CartProvider({ children }) {
   const { user } = useAuth()
   const owner = user ? user.uid : 'guest'
   const [cart, setCart] = useLocalStorage(`campuseats-cart-${owner}`, [])
-  const [orders, setOrders] = useLocalStorage(`campuseats-orders-${owner}`, [])
+  function clearCart() {
+    setCart([])
+  }
 
   // Derived from the cart on every render; no separate state needed.
   const count = cart.reduce((sum, line) => sum + line.qty, 0)
@@ -56,30 +58,15 @@ function CartProvider({ children }) {
     )
   }
 
-  function placeOrder(details) {
-    if (cart.length === 0) return
-    // Keep an order snapshot before clearing the cart.
-    const order = {
-      id: String(Date.now()),
-      placedAt: new Date().toISOString(),
-      ...details,
-      lines: cart,
-      total,
-    }
-    setOrders((previousOrders) => [order, ...previousOrders])
-    setCart([])
-  }
-
   const value = {
     cart,
-    orders,
     count,
     total,
     addToCart,
     changeQty,
     changeNote,
     removeFromCart,
-    placeOrder,
+    clearCart,
   }
 
   return <CartContext value={value}>{children}</CartContext>

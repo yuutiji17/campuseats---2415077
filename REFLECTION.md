@@ -83,3 +83,29 @@ A custom hook is a regular function that uses React's built-in hooks inside it. 
 4. How does React Router show different pages without a full page reload?
 
 React Router listens to the URL and re-renders the matching component in place of the `<Outlet />`, without ever asking the browser to load a new HTML file. This is why navigation feels instant — only the component changes, not the whole page.
+
+---
+
+# Week 6
+
+1. What happens from the moment you click Place order until the new order appears on your Orders page?
+
+When I click Place order, the form is checked first, then `handlePlaceOrder` in CartPage runs. It calls `placeOrders()` in `services/orders.js`. This function splits my cart by vendor, so if I order from two shops I get two orders. All the orders are saved together with a batch (`writeBatch` and `batch.commit()`), with status "Received" and the time from `serverTimestamp()`. After that, the cart is cleared with `clearCart()` and the page goes to /orders. The Orders page uses `useMyOrders`, which listens to my orders with `onSnapshot`. When the new order is saved, Firestore sends it to this listener and the list updates by itself. That is why I never call `setOrders` myself, because the listener already does it for me.
+
+2. Why is orders a top-level collection, and why does each order copy vendorName and the item name and price?
+
+Orders is a top-level collection so I can get all my orders with one query using `where('studentUid', '==', uid)`, even if they are from different shops. If orders were inside each vendor, I would need to check every vendor one by one. Each order copies the vendor name and the item name and price because the order should show what I actually bought at that time. If the shop changes the price later, my old order still shows the old price. It also makes the Orders page faster, because it does not need extra reads to find the vendor or item names. Firestore has no joins like SQL, so copying the data is normal.
+
+3. Your personal feature: which Firestore path and fields hold its data, and which line of your code reads it?
+
+My feature is order notes per item (digit 7). Before checkout the note is saved in the cart in localStorage. When I place the order, the note is saved in Firestore at `orders/{orderId}` inside the `items` array, as `items[].note`. If there is no note, it saves an empty string, because Firestore does not accept undefined. The note is shown on the Orders page, and it updates live because the orders come from `onSnapshot`. This is the line that reads it in `OrdersPage.jsx`:
+
+```jsx
+{i.note && <p className="muted">Note: {i.note}</p>}
+```
+
+## Bugs I had this week
+
+- ESLint gave an error in `useVendors` because I called `setLoading(true)` inside `useEffect`. I moved it into the `reload()` function and the error was gone.
+- After removing the orders from CartProvider, I got "setOrders is not defined". I forgot to delete the old `placeOrder` function, so I deleted it.
+- The order tracker showed nothing and the buttons disappeared. I had typed "Received " with a space in the console, so it did not match "Received". I retyped it without the space.
