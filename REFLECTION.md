@@ -109,3 +109,31 @@ My feature is order notes per item (digit 7). Before checkout the note is saved 
 - ESLint gave an error in `useVendors` because I called `setLoading(true)` inside `useEffect`. I moved it into the `reload()` function and the error was gone.
 - After removing the orders from CartProvider, I got "setOrders is not defined". I forgot to delete the old `placeOrder` function, so I deleted it.
 - The order tracker showed nothing and the buttons disappeared. I had typed "Received " with a space in the console, so it did not match "Received". I retyped it without the space.
+
+---
+
+# Week 7
+
+1. Copy one rule from your firestore.rules and explain it line by line.
+
+```
+match /menu/{itemId} {
+  allow read: if true;
+  allow write: if isAdmin() || (signedIn() && vendorOwner(vendorId) == request.auth.uid);
+}
+```
+
+This rule protects the menu of each shop. The first line, `allow read: if true`, means everyone can see the menu. The second line says who can add, edit or delete menu items. `isAdmin()` checks if my role in `users/{uid}` is `admin`. `vendorOwner(vendorId) == request.auth.uid` checks if I am the owner of this shop. So only the admin or the shop owner can change the menu. A student is neither, so they are denied.
+
+2. For users, vendors, menu and orders: who can read and who can write each one?
+
+| Collection | Who can read | Who can write |
+|---|---|---|
+| users | Only the user and the admin | The user can edit their own profile but not their role. Only the admin can change a role |
+| vendors | Everyone can read approved shops. The owner and the admin can also read unapproved ones | A student can apply. The owner can edit their shop but cannot approve it. Only the admin can approve |
+| menu | Everyone | Only the shop owner and the admin |
+| orders | The student who ordered, the shop owner and the admin | The student creates the order. The vendor can only change the status. The student can change the pickup time or cancel only while it is "Received" |
+
+3. Why is hiding the vendor buttons in React not enough to stop a student changing a menu price? What actually stops it?
+
+Hiding a button only changes what the student sees. The React code runs in the student's own browser, so they can open F12 and send a request to Firestore directly, without any button. What really stops it is the Firestore Security Rules. The rules run on Google's server and check every request before it is allowed. So even if the student skips the app, the rules still block them. I tested this in the Rules Playground, and a student changing a menu price was denied.

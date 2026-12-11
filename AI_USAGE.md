@@ -35,7 +35,13 @@ Add a new section every week, before you tag. Did not use AI? Write "None" under
 - One thing the AI got wrong and how I fixed it: No bugs in my tests. But the guest "Log in to add notes" message never shows, because guests cannot open the cart page.
 
 ## Week 6
-- Tool(s): Claude Code
+- Tool(s): Chatgpt
 - What I asked for: Help to go through Part A and Part B step by step, explain the code for my test, and check my files when I got errors.
 - What I kept, changed or rejected, and why: Kept the code because it follows the lab sheet. I typed it myself and asked it to explain each part, like onSnapshot, batch, updateDoc and deleteDoc. It also changed some lab code to fit my own files, like keeping my Open/Closed badge on the vendor page. I tested everything myself with the Firebase console.
 - One thing the AI got wrong and how I fixed it: At first it checked my group repo instead of my own repo and said B1 was already done, but my own firebase.js did not have Firestore yet, so I added it. Its first useVendors code also gave an ESLint error, so we moved setLoading into reload().
+
+## Week 7
+- Tool(s): Claude Code + Codex
+- What I asked for: Mostly to explain things I did not understand, like why changing a role only changes the UI and why hiding a button is not security. I also used it for help with the lab code, my errors, and the wording of my REFLECTION.
+- What I kept, changed or rejected, and why: Kept the code because it follows the lab sheet. I did the Firebase console work myself, like setting roles, giving my shop to a vendor account and publishing the rules. I tested everything with three accounts (admin, student and vendor) and ran the Rules Playground tests myself.
+- One thing the AI got wrong and how I fixed it: Its first way to test the "student attack" from the browser console did not work for me, so it gave me another way. One problem was my own mistake: my shop did not show on the dashboard because the `ownerUid` I pasted had an extra space, so I fixed it in the console.
