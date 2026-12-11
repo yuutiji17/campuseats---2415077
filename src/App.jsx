@@ -14,6 +14,7 @@ import NotFoundPage from './pages/NotFoundPage.jsx'
 import SeedPage from './pages/SeedPage.jsx'
 import BecomeVendorPage from './pages/BecomeVendorPage.jsx'
 import AdminPage from './pages/AdminPage.jsx'
+import DashboardPage from './pages/DashboardPage.jsx'
 
 // One <Route> per URL. They sit inside Layout, so every page gets the
 // header and footer; path="*" catches any URL that matches nothing else.
@@ -38,6 +39,9 @@ function App() {
               </Route>
 
               {/* Week 7: pages for one role only (UI only — the rules are the real lock) */}
+              <Route element={<RoleRoute roles={['vendor']} />}>
+                <Route path="dashboard" element={<DashboardPage />} />
+              </Route>
               <Route element={<RoleRoute roles={['admin']} />}>
                 <Route path="admin" element={<AdminPage />} />
               </Route>
