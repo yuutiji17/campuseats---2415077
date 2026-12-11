@@ -1,5 +1,6 @@
 import { collection, doc, onSnapshot, query, where, serverTimestamp, writeBatch, updateDoc, deleteDoc } from 'firebase/firestore'
 import { db } from '../firebase.js'
+import { toOrderItem } from '../features.js'
 
 // The order of the steps an order goes through
 export const STATUSES = ['Received', 'Preparing', 'Ready', 'Collected']
@@ -24,7 +25,7 @@ export async function placeOrders(user, cart, details) {
       vendorName: lines[0].item.vendorName,
       vendorOwnerUid: lines[0].item.vendorOwnerUid ?? null, // Week 7: who owns this shop
       // Feature 7: each item keeps its own note (empty string if none)
-      items: lines.map(({ item, qty, note }) => ({ itemId: item.id, name: item.name, price: item.price, qty, note: note?.trim() ?? '' })),
+      items: lines.map(toOrderItem),
       total: lines.reduce((sum, { item, qty }) => sum + item.price * qty, 0),
       status: 'Received',
       createdAt: serverTimestamp(),

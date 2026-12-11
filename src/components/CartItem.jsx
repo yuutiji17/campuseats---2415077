@@ -1,6 +1,7 @@
 import { Link } from 'react-router'
 import { useCart } from '../hooks/useCart.js'
 import { useAuth } from '../hooks/useAuth.js'
+import { NOTE_MAX } from '../features.js'
 
 function CartItem({ line }) {
   const { changeQty, removeFromCart, changeNote } = useCart()
@@ -48,6 +49,7 @@ function CartItem({ line }) {
             <textarea
               id={`note-${item.id}`}
               value={note}
+              maxLength={NOTE_MAX}
               onChange={(event) => changeNote(item.id, event.target.value)}
               placeholder="For example: no onions or less sugar"
               rows={2}
