@@ -1,3 +1,5 @@
+import { memo } from 'react'
+
 function MenuItemCard({ item, onAdd, isVendorOpen }) {
   const canOrder = isVendorOpen && item.available
 
@@ -26,4 +28,4 @@ function MenuItemCard({ item, onAdd, isVendorOpen }) {
   )
 }
 
-export default MenuItemCard
+export default memo(MenuItemCard) // re-render only when item, onAdd or isVendorOpen change

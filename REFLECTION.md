@@ -137,3 +137,28 @@ This rule protects the menu of each shop. The first line, `allow read: if true`,
 3. Why is hiding the vendor buttons in React not enough to stop a student changing a menu price? What actually stops it?
 
 Hiding a button only changes what the student sees. The React code runs in the student's own browser, so they can open F12 and send a request to Firestore directly, without any button. What really stops it is the Firestore Security Rules. The rules run on Google's server and check every request before it is allowed. So even if the student skips the app, the rules still block them. I tested this in the Rules Playground, and a student changing a menu price was denied.
+
+---
+
+# Week 8
+
+1. List your tests (at least 3). For each: what it checks, and what bug it would catch.
+
+I have 13 tests in 4 files, and all of them pass with `npm test`.
+
+| Test file | What it checks | Bug it would catch |
+|---|---|---|
+| `validation.test.js` (3 tests) | A full order has no errors, empty fields give 3 errors, and a pickup time of 23:15 is rejected | Someone changing the opening hours by mistake, so students could order when the shop is closed |
+| `MenuItemCard.test.jsx` (3 tests) | The card shows the name and "RM 7.50", clicking Add to cart sends the item, and a sold out item has a disabled button | A student being able to order an item that is sold out |
+| `ProtectedRoute.test.jsx` (2 tests) | A guest opening /orders is sent to the login page, and a logged in user sees the page | A guest seeing the orders page without logging in |
+| `features.test.js` (5 tests) | My order notes: the note goes on the right cart line, spaces are trimmed, a note with only spaces becomes empty, and a long note is cut to 200 characters | Extra spaces or a very long note being saved in Firestore |
+
+For ProtectedRoute I did not use real Firebase. I used `vi.mock` to make a fake `useAuth`, so the test does not need internet or a real account. I also broke the code on purpose (I changed 22:00 to 23:30) and the 23:15 test failed, so I know the tests really work.
+
+2. Your deployment: the steps you ran, your live URL, and one problem you hit with its fix.
+
+My live URL is https://campuseat-2415077.web.app. First I installed the Firebase CLI and logged in with `firebase login`. Then I ran `firebase init hosting`, set the public folder to `dist` and said Yes to single-page app. I added a `deploy` script, so `npm run deploy` builds the app and uploads both the website and my `firestore.rules`. I tested it on my phone: I logged in, placed an order, and opened /orders directly, and it loaded. The first problem was that `npm install -g firebase-tools` gave an `EACCES` permission error, so I ran it again with `sudo`. The second problem was that `firebase init` picked "Create a new project" by mistake, so I cancelled it and ran `firebase init hosting --project campuseat-2415077` to choose my project directly. Deep links like /orders did not give a 404, because the rewrite in `firebase.json` sends every path to `index.html`.
+
+3. One decision from Weeks 5–8 you would make differently now, and why.
+
+I would put my logic in pure functions from the start. Before this week, my checkout validation was inside `CheckoutForm.jsx`, and my note trimming was inside `orders.js`. That made them hard to test, because I would have to render the whole form or talk to Firebase. This week I had to move them out into `validation.js` and `features.js` before I could test them. After moving them, each test was only a few lines and runs in milliseconds. Next time I would write this kind of logic in its own file first, and the component would only call it.

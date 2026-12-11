@@ -1,5 +1,7 @@
 # CampusEats
 
+**Live URL:** https://campuseat-2415077.web.app
+
 Vendor data is stored in `public/api/vendors.json`. Start the development server
 with `npm run dev`, then open `/api/vendors.json` at the local URL Vite prints
 (normally `http://localhost:5173/api/vendors.json`). This checks that the mock API

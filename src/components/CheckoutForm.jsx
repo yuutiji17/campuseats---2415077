@@ -1,36 +1,5 @@
 import { useState } from 'react'
-
-const MAHALLAHS = [
-  'Ali',
-  'Aminah',
-  'Faruq',
-  'Asiah',
-  'Bilal',
-  'Hafsa',
-  'Uthman',
-  'Zubair',
-]
-
-// A plain function: values in, errors object out. Empty object = valid.
-function validate(values) {
-  const errors = {}
-  if (values.name.trim().length < 3) {
-    errors.name = 'Enter your name (at least 3 characters).'
-  }
-  if (!MAHALLAHS.includes(values.mahallah)) {
-    errors.mahallah = 'Choose your mahallah.'
-  }
-  // HH:mm strings sort in time order when they have the correct format.
-  if (
-    !/^\d{2}:\d{2}$/.test(values.pickupTime) ||
-    values.pickupTime < '07:00' ||
-    values.pickupTime > '22:00' ||
-    Number(values.pickupTime.slice(3)) > 59
-  ) {
-    errors.pickupTime = 'Choose a pickup time between 07:00 and 22:00.'
-  }
-  return errors
-}
+import { MAHALLAHS, validateCheckout } from '../validation.js'
 
 function CheckoutForm({ defaultName = '', onPlaceOrder }) {
   const [values, setValues] = useState({
@@ -47,7 +16,7 @@ function CheckoutForm({ defaultName = '', onPlaceOrder }) {
 
   function handleSubmit(event) {
     event.preventDefault()
-    const found = validate(values)
+    const found = validateCheckout(values)
     setErrors(found)
     if (Object.keys(found).length === 0) {
       onPlaceOrder({ ...values, name: values.name.trim() })
