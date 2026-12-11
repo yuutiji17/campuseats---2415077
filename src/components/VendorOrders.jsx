@@ -16,7 +16,13 @@ function VendorOrders({ ownerUid }) {
             <li key={order.id} className="cart-line">
               <div>
                 <p className="cart-name">{order.studentName} · {order.pickupTime}</p>
-                <p className="muted">{order.items.map((i) => `${i.qty}× ${i.name}`).join(', ')}</p>
+                {/* Feature 7: one line per item, with its note if the student wrote one */}
+{order.items.map((i, index) => (
+  <div key={index}>
+    <p className="muted">{i.qty}× {i.name}</p>
+    {i.note && <p className="muted">Note: {i.note}</p>}
+  </div>
+))}
               </div>
               <p className="tag">{order.status}</p>
               {next && (
